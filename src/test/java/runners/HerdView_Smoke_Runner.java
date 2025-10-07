@@ -1,0 +1,70 @@
+
+package runners;
+
+import java.io.File;
+import java.io.IOException;
+
+import org.testng.annotations.AfterClass;
+import org.testng.annotations.BeforeClass;
+import org.testng.annotations.DataProvider;
+import org.testng.annotations.Test;
+import com.cucumber.listener.Reporter;
+import utils.ConfigFileReader;
+import cucumber.api.CucumberOptions;
+import cucumber.api.testng.CucumberFeatureWrapper;
+import cucumber.api.testng.TestNGCucumberRunner;
+
+import static utils.HelperUtilityMethods.driver;
+
+@CucumberOptions(
+        features = "src/test/resources/Feature/herdView.feature",
+        glue = {"Steps"},
+        tags = {"@Smoke"},
+        format = {
+                "pretty",
+                "html:target/cucumber-reports/cucumber-pretty",
+                "json:target/cucumber-reports/SmokeTestReport.json",
+                "rerun:target/cucumber-reports/rerun.txt"
+        }, plugin = {"json:target/cucumber-reports/SmokeTestReport.json",
+        "com.cucumber.listener.ExtentCucumberFormatter:target/cucumber-reports/smoke-report.html"})
+
+public class HerdView_Smoke_Runner {
+
+    private TestNGCucumberRunner testNGCucumberRunner;
+
+    @BeforeClass(alwaysRun = true)
+    public void setUpClass() throws Exception {
+        testNGCucumberRunner = new TestNGCucumberRunner(this.getClass());
+    }
+
+    @Test(groups = "cucumber", description = "Runs Cucumber Feature for Smoke", dataProvider = "features")
+    public void feature(CucumberFeatureWrapper cucumberFeature) {
+        testNGCucumberRunner.runCucumber(cucumberFeature.getCucumberFeature());
+    }
+
+    @DataProvider
+    public Object[][] features() {
+        return testNGCucumberRunner.provideFeatures();
+    }
+
+    @AfterClass(alwaysRun = true)
+    public void tearDownClass() throws IOException {
+        Reporter.loadXMLConfig(new File(ConfigFileReader.getConfigPropertyVal("reportConfigPath")));
+        String osVersion = driver.getCapabilities().getCapability("platformVersion").toString();
+        String platformName = driver.getCapabilities().getCapability("platformName").toString();
+        String deviceId = driver.getCapabilities().getCapability("deviceName").toString();
+        String manufacturer = driver.getCapabilities().getCapability("deviceManufacturer").toString();
+        String model = driver.getCapabilities().getCapability("deviceModel").toString();
+        Reporter.addStepLog("POC");
+        Reporter.setSystemInfo("User Name", "Vignesh");
+        Reporter.setSystemInfo("Application Name", "HerdView");
+        Reporter.setSystemInfo("Environment", "N/A");
+        Reporter.setSystemInfo("Device Name", platformName);
+        Reporter.setSystemInfo("OS Version", osVersion);
+        Reporter.setSystemInfo("Device ID", deviceId);
+        Reporter.setSystemInfo("Device Brand", manufacturer);
+        Reporter.setSystemInfo("Model Name", model);
+        testNGCucumberRunner.finish();
+    }
+}
+
