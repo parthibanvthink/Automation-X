@@ -25,7 +25,7 @@ public class UserLoginPage {
 
     public static final By LOGIN_SCREEN = By.xpath("//android.view.View[@content-desc=\"Log In\"]");
     public static final By USERNAME_INPUT_FIELD = By.xpath("(//android.view.View[@content-desc='Email']/following-sibling::android.widget.EditText)[1]");
-    public static final By PASSWORD_INPUT_FIELD = By.xpath("(//android.view.View[@content-desc='Email']/following-sibling::android.widget.EditText)[2]");
+    public static final By PASSWORD_INPUT_FIELD = By.xpath("//android.view.View[@content-desc='Password']/following-sibling::android.view.View");
     public static final By LOGIN_BUTTON = By.xpath("//android.widget.Button[@content-desc=\"Log In\"]");
     public static final By HOME_SCREEN_LABEL = By.xpath("//android.view.View[@content-desc=\"Inventory Key Indicators\"]");
 

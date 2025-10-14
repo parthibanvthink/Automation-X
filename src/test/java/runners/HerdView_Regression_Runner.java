@@ -3,20 +3,22 @@ package runners;
 import java.io.File;
 import java.io.IOException;
 
+import io.appium.java_client.AppiumDriver;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 import com.cucumber.listener.Reporter;
+import utils.AppiumDriverFactory;
 import utils.ConfigFileReader;
 import cucumber.api.CucumberOptions;
 import cucumber.api.testng.CucumberFeatureWrapper;
 import cucumber.api.testng.TestNGCucumberRunner;
 
-import static utils.HelperUtilityMethods.driver;
+
 
 @CucumberOptions(
-        features = "src/test/resources/Feature/herdView.feature",
+        features = "src/test/resources/Feature",
         glue = {"Steps"},
         tags = {"@Regression"},
         format = {
@@ -49,6 +51,9 @@ public class HerdView_Regression_Runner {
     @AfterClass(alwaysRun = true)
     public void tearDownClass() throws IOException {
         Reporter.loadXMLConfig(new File(ConfigFileReader.getConfigPropertyVal("reportConfigPath")));
+        AppiumDriverFactory appiumDriverFactory = AppiumDriverFactory.getInstanceOfAppiumDriverFactory();
+        AppiumDriver driver = appiumDriverFactory.getDriver();
+
         String osVersion = driver.getCapabilities().getCapability("platformVersion").toString();
         String platformName = driver.getCapabilities().getCapability("platformName").toString();
         String deviceId = driver.getCapabilities().getCapability("deviceName").toString();

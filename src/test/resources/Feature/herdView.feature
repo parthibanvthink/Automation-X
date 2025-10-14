@@ -1,6 +1,6 @@
 Feature: Herdex Test Automation for both smoke and regression testing flow.
 
-  @Smoke @Regression
+  @Regression
   Scenario: Verify login screen is displayed
     Given the app is launched
     Then the login screen should be visible

@@ -50,11 +50,11 @@ public class HerdView_Smoke_Runner {
     @AfterClass(alwaysRun = true)
     public void tearDownClass() throws IOException {
         Reporter.loadXMLConfig(new File(ConfigFileReader.getConfigPropertyVal("reportConfigPath")));
-        String osVersion = driver.getCapabilities().getCapability("platformVersion").toString();
-        String platformName = driver.getCapabilities().getCapability("platformName").toString();
-        String deviceId = driver.getCapabilities().getCapability("deviceName").toString();
-        String manufacturer = driver.getCapabilities().getCapability("deviceManufacturer").toString();
-        String model = driver.getCapabilities().getCapability("deviceModel").toString();
+        String osVersion = driver.getCapabilities().getCapability("14").toString();
+        String platformName = driver.getCapabilities().getCapability("Android").toString();
+        String deviceId = driver.getCapabilities().getCapability("R52WA0CEJRT").toString();
+        String manufacturer = driver.getCapabilities().getCapability("Samsung").toString();
+        String model = driver.getCapabilities().getCapability("SM-P613").toString();
         Reporter.addStepLog("POC");
         Reporter.setSystemInfo("User Name", "Vignesh");
         Reporter.setSystemInfo("Application Name", "HerdView");
